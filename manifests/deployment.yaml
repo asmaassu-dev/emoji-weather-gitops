@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: emoji-weather
+  labels:
+    app: emoji-weather
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: emoji-weather
+  template:
+    metadata:
+      labels:
+        app: emoji-weather
+    spec:
+      containers:
+        - name: emoji-weather
+          image: 039612875616.dkr.ecr.us-east-1.amazonaws.com/emoji-weather:latest
+          ports:
+            - containerPort: 8080
